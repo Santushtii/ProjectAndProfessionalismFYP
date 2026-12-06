@@ -1,4 +1,5 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
+import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 
 type Props = {
@@ -107,7 +108,7 @@ export default function AuthStepper({ step }: Props) {
               step === 3 && styles.activeLabel,
             ]}
           >
-            preferences
+            info
           </Text>
         </View>
 
@@ -119,8 +120,8 @@ export default function AuthStepper({ step }: Props) {
 const styles = StyleSheet.create({
   wrapper: {
     width: "100%",
-    marginTop: 25,
-    marginBottom: 35,
+    marginTop: 50,
+    marginBottom: 70,
   },
 
   row: {
@@ -139,24 +140,24 @@ const styles = StyleSheet.create({
     borderRadius: 27,
     justifyContent: "center",
     alignItems: "center",
-    borderWidth: 2,
+    borderWidth: 3,
     borderColor: "#CFC4B3",
   },
 
   line: {
-    width: 70,
-    height: 1,
+    width: 50,
+    height: 4,
     backgroundColor: "#8D8D8D",
     marginBottom: 25,
   },
 
   activeLine: {
     backgroundColor: "#CFC4B3",
-    height: 2,
+    height: 4,
   },
 
   label: {
-    marginTop: 10,
+    marginTop: 8,
     fontSize: 16,
     color: "#8D8D8D",
     fontFamily: "PlayfairDisplay-Regular",

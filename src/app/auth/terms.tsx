@@ -1,6 +1,7 @@
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 import { router } from "expo-router";
+import React from "react";
 import AuthButton from "../../components/AuthButton";
 import AuthStepper from "../../components/AuthStepper";
 import { COLORS } from "../../constants/colors";

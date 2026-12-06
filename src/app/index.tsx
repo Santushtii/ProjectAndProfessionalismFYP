@@ -1,4 +1,5 @@
 import { router } from "expo-router";
+import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 import AuthButton from "../components/AuthButton";
 import { COLORS } from "../constants/colors";
@@ -8,7 +9,8 @@ export default function Home() {
     <View style={styles.container}>
       <View style={styles.circle} />
 
-      <Text style={styles.logo}>MOSAIC</Text>
+      <Text style={styles.logo}>MOSAIC </Text>
+      <Text style={styles.inf}> Maternal Offline Support and Assistance Integration Coordination </Text>
 
       <AuthButton
         title="Create Account"
@@ -46,7 +48,14 @@ const styles = StyleSheet.create({
 
   logo: {
     fontSize: 32,
-    marginBottom: 60,
+    marginBottom: 7,
     letterSpacing: 2,
+  },
+
+  inf: {
+    fontSize: 16,
+    marginBottom: 50,
+    textAlign: "center",
+    width: 250,
   },
 });

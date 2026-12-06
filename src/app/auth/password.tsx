@@ -2,6 +2,7 @@ import { StyleSheet, Text, View } from "react-native";
 
 import AuthButton from "@/components/AuthButton";
 import { router } from "expo-router";
+import React from "react";
 import AuthInput from "../../components/AuthInput";
 import AuthStepper from "../../components/AuthStepper";
 
@@ -41,7 +42,8 @@ const styles = StyleSheet.create({
   },
 
   title: {
-    fontSize: 22,
+    fontSize: 27,
+    fontFamily: "PlayfairDisplay-Regular",
     marginBottom: 25,
   },
 });

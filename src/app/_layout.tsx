@@ -6,6 +6,7 @@ import {
     PlayfairDisplay_500Medium,
     PlayfairDisplay_700Bold,
 } from "@expo-google-fonts/playfair-display";
+import React from "react";
 
 export default function Layout() {
 

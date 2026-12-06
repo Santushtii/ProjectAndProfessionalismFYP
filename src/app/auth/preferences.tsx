@@ -1,6 +1,7 @@
 import { router } from "expo-router";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
+import React from "react";
 import AuthButton from "../../components/AuthButton";
 import AuthStepper from "../../components/AuthStepper";
 import { COLORS } from "../../constants/colors";
@@ -35,7 +36,7 @@ export default function Preferences() {
 
         <TouchableOpacity style={styles.option}>
           <Text style={styles.optionText}>
-            Spiritual Care
+            Build Community
           </Text>
         </TouchableOpacity>
       </View>
@@ -59,11 +60,9 @@ const styles = StyleSheet.create({
   },
 
   title: {
-    fontSize: 34,
+    fontSize: 27,
     fontFamily: "PlayfairDisplay-Regular",
     marginBottom: 20,
-    alignSelf: "flex-start",
-    marginLeft: 30,
   },
 
   card: {
@@ -71,8 +70,8 @@ const styles = StyleSheet.create({
     backgroundColor: "#FFFFFF",
     borderRadius: 18,
 
-    paddingVertical: 25,
-    paddingHorizontal: 20,
+    paddingVertical: 20,
+    paddingHorizontal: 10,
 
     shadowColor: "#000",
     shadowOpacity: 0.15,
@@ -89,8 +88,8 @@ const styles = StyleSheet.create({
   },
 
   option: {
-    width: 180,
-    height: 34,
+    width: 190,
+    height: 44,
 
     backgroundColor: "#E9E9E9",
 
@@ -104,7 +103,7 @@ const styles = StyleSheet.create({
 
   optionText: {
     fontFamily: "PlayfairDisplay-Regular",
-    fontSize: 13,
+    fontSize: 14,
     color: "#555",
   },
 

@@ -1,18 +1,25 @@
+import React from "react";
 import { StyleSheet, TextInput } from "react-native";
 
 export default function AuthInput({
-  placeholder,
-  secureTextEntry = false,
-}: {
-  placeholder: string;
-  secureTextEntry?: boolean;
+    placeholder,
+    value,
+    onChangeText,
+    secureTextEntry = false,
+    }: {
+    placeholder: string;
+    value?: string;
+    onChangeText?: (text: string) => void;
+    secureTextEntry?: boolean;
 }) {
   return (
     <TextInput
-      placeholder={placeholder}
-      style={styles.input}
-      secureTextEntry={secureTextEntry}
-    />
+        placeholder={placeholder}
+        value={value}
+        onChangeText={onChangeText}
+        style={styles.input}
+        secureTextEntry={secureTextEntry}
+        />
   );
 }
 
