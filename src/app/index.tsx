@@ -39,11 +39,7 @@ const styles = StyleSheet.create({
   },
 
   circle: {
-    width: 230,
-    height: 230,
-    borderRadius: 115,
-    backgroundColor: COLORS.logo,
-    marginBottom: 35,
+   
   },
 
   logo: {

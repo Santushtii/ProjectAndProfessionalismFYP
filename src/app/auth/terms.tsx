@@ -1,12 +1,13 @@
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
-import { router } from "expo-router";
-import React from "react";
+import React, { useState } from "react";
 import AuthButton from "../../components/AuthButton";
 import AuthStepper from "../../components/AuthStepper";
 import { COLORS } from "../../constants/colors";
 
 export default function Terms() {
+  const [agreed, setAgreed] =
+  useState(false);
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Create Account</Text>
@@ -21,8 +22,10 @@ export default function Terms() {
         <View style={styles.termsBox}></View>
 
        <TouchableOpacity
-            style={styles.agreeButton}
-            onPress={() => router.push("/auth/success")}
+            style={[styles.agreeButton, agreed && styles.activeAgree]}
+            onPress={() => {
+              setAgreed(!agreed);
+            }}
             >
             <Text style={styles.agreeText}>
                 I Agree
@@ -112,4 +115,8 @@ const styles = StyleSheet.create({
   nextContainer: {
     marginTop: 25,
   },
+
+  activeAgree: {
+  backgroundColor: "#75B0AE",
+},
 });

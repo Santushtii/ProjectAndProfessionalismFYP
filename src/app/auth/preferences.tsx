@@ -1,12 +1,18 @@
 import { router } from "expo-router";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
+import { useRegisterStore } from "@/store/registerStore";
 import React from "react";
 import AuthButton from "../../components/AuthButton";
 import AuthStepper from "../../components/AuthStepper";
 import { COLORS } from "../../constants/colors";
 
 export default function Preferences() {
+    const {
+        preference,
+        setPreference,
+        } = useRegisterStore();
+
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Create Account</Text>
@@ -15,30 +21,38 @@ export default function Preferences() {
 
       <View style={styles.card}>
         <Text style={styles.question}>
-          What are your expectations
+          What role are you signing up for?
         </Text>
 
-        <Text style={styles.question}>
-          from the app?
-        </Text>
-
-        <TouchableOpacity style={styles.option}>
-          <Text style={styles.optionText}>
-            Ethical Care
-          </Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity style={styles.option}>
-          <Text style={styles.optionText}>
-            Medical Care
-          </Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity style={styles.option}>
-          <Text style={styles.optionText}>
-            Build Community
-          </Text>
-        </TouchableOpacity>
+        <TouchableOpacity
+            style={[
+                styles.option,
+                preference === "Clinical Care" &&
+                styles.selectedOption,
+            ]}
+            onPress={() =>
+                setPreference("Clinical Care")
+            }
+            >
+            <Text style={styles.optionText}>
+                Clinical Care
+            </Text>
+            </TouchableOpacity>
+        
+        <TouchableOpacity
+            style={[
+                styles.option,
+                preference === "Emotional Support" &&
+                styles.selectedOption,
+            ]}
+            onPress={() =>
+                setPreference("Emotional Support")
+            }
+            >
+            <Text style={styles.optionText}>
+                Emotional Support
+            </Text>
+            </TouchableOpacity>
       </View>
 
       <View style={styles.nextButton}>
@@ -106,6 +120,10 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: "#555",
   },
+
+  selectedOption: {
+  backgroundColor: "#75B0AE",
+},
 
   nextButton: {
     marginTop: 25,

@@ -108,7 +108,7 @@ export default function AuthStepper({ step }: Props) {
               step === 3 && styles.activeLabel,
             ]}
           >
-            info
+            role
           </Text>
         </View>
 
@@ -121,7 +121,7 @@ const styles = StyleSheet.create({
   wrapper: {
     width: "100%",
     marginTop: 50,
-    marginBottom: 70,
+    marginBottom: 79,
   },
 
   row: {
@@ -140,8 +140,6 @@ const styles = StyleSheet.create({
     borderRadius: 27,
     justifyContent: "center",
     alignItems: "center",
-    borderWidth: 3,
-    borderColor: "#CFC4B3",
   },
 
   line: {
