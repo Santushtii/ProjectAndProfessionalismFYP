@@ -8,3 +8,12 @@ export const registerUser = async (
     data
   );
 };
+
+export const loginUser = async (
+  data: any
+) => {
+  return api.post(
+    "/api/auth/login",
+    data
+  );
+};

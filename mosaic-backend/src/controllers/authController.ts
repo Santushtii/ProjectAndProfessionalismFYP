@@ -6,8 +6,10 @@ import { prisma } from "../prisma/client";
 export const register = async (
   req: Request,
   res: Response
-) => {console.log(req.body);
+) => {
+
   try {
+
     const {
       name,
       dob,
@@ -16,8 +18,27 @@ export const register = async (
       preference,
     } = req.body;
 
+    const existingUser =
+      await prisma.user.findUnique({
+        where: {
+          phone,
+        },
+      });
+
+    if (existingUser) {
+
+      return res.status(400).json({
+        message:
+          "This phone number is already registered.",
+      });
+
+    }
+
     const passwordHash =
-      await bcrypt.hash(password, 10);
+      await bcrypt.hash(
+        password,
+        10
+      );
 
     const user =
       await prisma.user.create({
@@ -30,15 +51,20 @@ export const register = async (
         },
       });
 
-    res.status(201).json(user);
-
-    } catch (error: any) {
-
-  console.error("REGISTER ERROR:", error);
-
-    res.status(500).json({
-        message: error.message,
+    res.status(201).json({
+      message:
+        "Account created successfully.",
+      user,
     });
 
-    }
+  } catch (error: any) {
+
+    console.error(error);
+
+    res.status(500).json({
+      message:
+        "Registration failed.",
+    });
+
+  }
 };
