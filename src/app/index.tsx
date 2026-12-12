@@ -1,57 +1,176 @@
-import { router } from "expo-router";
-import React from "react";
-import { StyleSheet, Text, View } from "react-native";
-import AuthButton from "../components/AuthButton";
-import { COLORS } from "../constants/colors";
+import React, {
+  useEffect,
+  useState,
+} from "react";
 
-export default function Home() {
+import {
+  ActivityIndicator,
+  Image,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
+
+import { router } from "expo-router";
+
+import AuthButton from "../components/AuthButton";
+
+import { getSession } from "../services/session";
+
+export default function Index() {
+
+  const [checkingSession,
+    setCheckingSession] =
+    useState(true);
+
+  useEffect(() => {
+
+    const checkSession =
+      async () => {
+
+      const session =
+        await getSession();
+
+      if (session) {
+
+        router.replace(
+          "/dashboard/general"
+        );
+
+        return;
+      }
+
+      setCheckingSession(false);
+    };
+
+    checkSession();
+
+  }, []);
+
+  if (checkingSession) {
+
+    return (
+      <View
+        style={styles.loadingContainer}
+      >
+
+        <ActivityIndicator
+          size="large"
+          color="#6BA9A7"
+        />
+
+      </View>
+    );
+  }
+
   return (
     <View style={styles.container}>
-      <View style={styles.circle} />
 
-      <Text style={styles.logo}>MOSAIC </Text>
-      <Text style={styles.inf}> Maternal Offline Support and Assistance Integration Coordination </Text>
-
-      <AuthButton
-        title="Create Account"
-        onPress={() => {
-          console.log("Pressed");
-          router.push("/auth/personal");
-        }}
+      <Image
+        source={require("../../assets/images/mosaic-logo.png")}
+        style={styles.logo}
+        resizeMode="contain"
       />
 
-      <View style={{ height: 20 }} />
+      <Text style={styles.title}>
+        MOSAIC
+      </Text>
 
-      <AuthButton
-        title="Log In"
-        onPress={() => router.push("/auth/login")}
-      />
+      <Text style={styles.subtitle}>
+        Maternal Offline Support and
+        {"\n"}
+        Assistance Coordination
+      </Text>
+
+      <View
+        style={styles.buttonContainer}
+      >
+
+        <AuthButton
+          title="Create Account"
+          onPress={() =>
+            router.push(
+              "/auth/personal"
+            )
+          }
+        />
+
+        <View
+          style={{ height: 15 }}
+        />
+
+        <AuthButton
+          title="Log In"
+          outlined
+          onPress={() =>
+            router.push(
+              "/auth/login"
+            )
+          }
+        />
+
+      </View>
+
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
-    justifyContent: "center",
+    backgroundColor: "#FFFFFF",
+
     alignItems: "center",
+    justifyContent: "center",
+
+    paddingHorizontal: 30,
   },
 
-  circle: {
-   
+  loadingContainer: {
+    flex: 1,
+
+    justifyContent: "center",
+    alignItems: "center",
+
+    backgroundColor: "#FFFFFF",
   },
 
   logo: {
-    fontSize: 32,
-    marginBottom: 7,
-    letterSpacing: 2,
+    width: 140,
+    height: 140,
+
+    marginBottom: 20,
   },
 
-  inf: {
-    fontSize: 16,
-    marginBottom: 50,
-    textAlign: "center",
-    width: 250,
+  title: {
+    fontSize: 33,
+
+    color: "#6BA9A7",
+
+    fontFamily:
+      "JosefinSans_400Regular",
+
+    marginBottom: 10,
   },
+
+  subtitle: {
+    textAlign: "center",
+
+    color: "#333",
+
+    fontSize: 15,
+
+    fontFamily:
+      "JosefinSans_400Regular",
+
+    marginBottom: 60,
+
+    maxWidth: 250,
+  },
+
+  buttonContainer: {
+    width: 260,
+  },
+
 });

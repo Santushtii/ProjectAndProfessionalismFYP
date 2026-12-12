@@ -1,34 +1,75 @@
 import React from "react";
-import { StyleSheet, Text, TouchableOpacity } from "react-native";
-import { COLORS } from "../constants/colors";
+
+import {
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+} from "react-native";
+
+type Props = {
+  title: string;
+
+  onPress: () => void;
+
+  outlined?: boolean;
+};
 
 export default function AuthButton({
   title,
   onPress,
-}: {
-  title: string;
-  onPress: () => void;
-}) {
+  outlined = false,
+}: Props) {
+
   return (
-    <TouchableOpacity style={styles.button} onPress={onPress}>
-      <Text style={styles.text}>{title}</Text>
+
+    <TouchableOpacity
+      style={[
+        styles.button,
+        outlined &&
+          styles.outlinedButton,
+      ]}
+      onPress={onPress}
+    >
+
+      <Text
+        style={[
+          styles.text,
+          outlined &&
+            styles.outlinedText,
+        ]}
+      >
+        {title}
+      </Text>
+
     </TouchableOpacity>
+
   );
 }
 
 const styles = StyleSheet.create({
+
   button: {
-    width: 240,
+    width: 260,
     height: 50,
-    backgroundColor: COLORS.primary,
+    backgroundColor: "#6BA9A7",
+    borderRadius: 12,
     justifyContent: "center",
     alignItems: "center",
-    borderRadius: 6,
   },
 
+  outlinedButton: {
+  backgroundColor: "#FFFFFF",
+  borderWidth: 1.5,
+  borderColor: "#6BA9A7",
+},
+
+outlinedText: {
+  color: "#6BA9A7",
+},
+
   text: {
-    color: COLORS.whiteText,
-    fontFamily: "PlayfairDisplay-Medium",
-    fontSize: 16,
+    color: "#F6E8D0",
+    fontSize: 18,
+    fontFamily:"PlayfairDisplay-Bold",
   },
 });

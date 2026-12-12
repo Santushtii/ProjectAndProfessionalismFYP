@@ -7,7 +7,7 @@ type Props = {
 };
 
 export default function AuthStepper({ step }: Props) {
-  const activeColor = "#E7DDCB";
+  const activeColor = "#6BA9A7";
   const inactiveColor = "#8D8D8D";
 
   return (
@@ -27,7 +27,7 @@ export default function AuthStepper({ step }: Props) {
           >
             <MaterialCommunityIcons
               name="account-circle-outline"
-              size={34}
+              size={19}
               color="#4F4A4A"
             />
           </View>
@@ -62,7 +62,7 @@ export default function AuthStepper({ step }: Props) {
           >
             <MaterialCommunityIcons
               name="sync"
-              size={34}
+              size={19}
               color="#4F4A4A"
             />
           </View>
@@ -97,7 +97,7 @@ export default function AuthStepper({ step }: Props) {
           >
             <MaterialCommunityIcons
               name="tune"
-              size={34}
+              size={19}
               color="#4F4A4A"
             />
           </View>
@@ -150,7 +150,7 @@ const styles = StyleSheet.create({
   },
 
   activeLine: {
-    backgroundColor: "#CFC4B3",
+    backgroundColor: "#6BA9A7",
     height: 4,
   },
 

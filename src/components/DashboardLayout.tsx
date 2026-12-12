@@ -1,12 +1,16 @@
+import React from "react";
+
 import {
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
+  Alert,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from "react-native";
 
 import { router } from "expo-router";
-import React from "react";
+
+import { clearSession } from "../services/session";
 
 type Props = {
   active:
@@ -23,14 +27,54 @@ export default function DashboardLayout({
   children,
 }: Props) {
 
+  const handleLogout = () => {
+
+    Alert.alert(
+      "Log Out",
+      "Are you sure you want to log out?",
+      [
+        {
+          text: "Cancel",
+          style: "cancel",
+        },
+        {
+          text: "Log Out",
+
+          style: "destructive",
+
+          onPress: async () => {
+
+            await clearSession();
+
+            router.replace("/");
+          },
+        },
+      ]
+    );
+
+  };
+
   return (
     <View style={styles.container}>
 
       <View style={styles.header}>
 
-        <Text style={styles.title}>
-          MOSAIC
-        </Text>
+        <View style={styles.headerRow}>
+
+          <Text style={styles.title}>
+            MOSAIC
+          </Text>
+
+          <TouchableOpacity
+            style={styles.logoutButton}
+            onPress={handleLogout}
+          >
+            <Text style={styles.logoutText}>
+              Logout
+            </Text>
+          </TouchableOpacity>
+
+        </View>
 
       </View>
 
@@ -121,44 +165,65 @@ export default function DashboardLayout({
 }
 
 const styles = StyleSheet.create({
+
   container: {
     flex: 1,
-    backgroundColor: "#F5F5F5",
+    backgroundColor: "#FFFFFF",
   },
 
   header: {
     marginTop: 60,
+    paddingHorizontal: 20,
+  },
+
+  headerRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
     alignItems: "center",
   },
 
-  logoText: {
-    color: "#FFF",
-    fontSize: 24,
-    fontWeight: "bold",
+  title: {
+    fontSize: 28,
+    fontFamily: "JosefinSans_400Regular",
+    color: "#6BA9A7",
   },
 
-  title: {
-    marginTop: 10,
-    fontSize: 24,
-    fontFamily:
-      "PlayfairDisplay-Regular",
+  logoutButton: {
+    backgroundColor: "#FDEAEA",
+
+    paddingHorizontal: 15,
+    paddingVertical: 8,
+
+    borderRadius: 8,
+  },
+
+  logoutText: {
+    color: "#D9534F",
+    fontWeight: "bold",
   },
 
   tabs: {
     flexDirection: "row",
     justifyContent: "space-around",
-    marginTop: 30,
+
+    marginTop: 25,
     marginHorizontal: 10,
+
+    borderBottomWidth: 1,
+    borderBottomColor: "#E5E5E5",
+
+    paddingBottom: 12,
   },
 
   tab: {
-    fontSize: 12,
-    color: "#555",
+    fontSize: 13,
+    color: "#666",
   },
 
   activeTab: {
-    color: "#75B0AE",
+    color: "#6BA9A7",
     fontWeight: "bold",
+
     textDecorationLine: "underline",
   },
 
@@ -166,4 +231,5 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: 20,
   },
+
 });

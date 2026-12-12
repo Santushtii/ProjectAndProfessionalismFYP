@@ -9,6 +9,8 @@ export const login = async (
 ) => {
 
   try {
+    console.log("LOGIN ENDPOINT HIT");
+
 
     const {
       phone,
@@ -51,14 +53,15 @@ export const login = async (
       user,
     });
 
-  } catch (error) {
+  } catch (error: any) {
 
-    console.error(error);
+  console.error("LOGIN ERROR:");
+  console.error(error);
 
-    return res.status(500).json({
-      message: "Login failed.",
-    });
+  return res.status(500).json({
+    message: error.message,
+  });
 
-  }
+}
 
 };

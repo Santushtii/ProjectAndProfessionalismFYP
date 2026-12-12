@@ -15,9 +15,9 @@ import AuthInput from "../../components/AuthInput";
 import { COLORS } from "../../constants/colors";
 
 import { loginUser } from "../../services/authService";
+import { saveSession } from "../../services/session";
 
 export default function Login() {
-
   const [phone, setPhone] =
     useState("");
 
@@ -28,6 +28,8 @@ export default function Login() {
     useState(false);
 
   const handleLogin = async () => {
+
+    if (loading) return;
 
     if (!phone.trim()) {
       Alert.alert(
@@ -67,13 +69,25 @@ export default function Login() {
 
       const response =
         await loginUser({
-          phone,
+          phone: phone.trim(),
           password,
         });
 
+      console.log(
+        "Login Success:",
+        response.data
+      );
+
+      await saveSession({
+        id:
+          response.data.user.id,
+        phone:
+          response.data.user.phone,
+      });
+
       Alert.alert(
         "Login Successful",
-        "Welcome back!",
+        "Welcome back to Mosaic.",
         [
           {
             text: "Continue",
@@ -83,11 +97,6 @@ export default function Login() {
               ),
           },
         ]
-      );
-
-      console.log(
-        "Login Success:",
-        response.data
       );
 
     } catch (error: any) {
@@ -108,6 +117,7 @@ export default function Login() {
       setLoading(false);
 
     }
+
   };
 
   return (
@@ -155,7 +165,8 @@ const styles = StyleSheet.create({
 
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor:
+      COLORS.background,
     paddingTop: 80,
     alignItems: "center",
   },
@@ -165,13 +176,12 @@ const styles = StyleSheet.create({
     fontFamily:
       "PlayfairDisplay-Regular",
     marginBottom: 60,
-    alignSelf: "flex-start",
-    marginLeft: 40,
   },
 
   form: {
     width: "100%",
     alignItems: "center",
+    marginTop: 80,
   },
 
   buttonContainer: {
